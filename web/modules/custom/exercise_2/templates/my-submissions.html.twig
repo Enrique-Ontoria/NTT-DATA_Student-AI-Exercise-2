@@ -1,0 +1,114 @@
+{#
+/**
+ * @file
+ * Template for displaying user submissions.
+ *
+ * Available variables:
+ * - email: The email address being queried.
+ * - submissions: Array of submission records from Supabase.
+ * - supabase_enabled: Boolean indicating if Supabase is enabled.
+ * - error_message: Error message to display, if any.
+ */
+#}
+
+<div class="my-submissions">
+  <div class="my-submissions__header">
+    <p class="my-submissions__intro">{{ 'Consulte sus envíos anteriores ingresando su email.'|t }}</p>
+  </div>
+
+  {# Email search form #}
+  <div class="my-submissions__search">
+    <form method="get" action="{{ path('exercise_2.my_submissions') }}" class="email-search-form">
+      <div class="email-search-form__wrapper">
+        <div class="email-search-form__input-group">
+          <label for="email-input">{{ 'Email'|t }}</label>
+          <input
+            type="email"
+            id="email-input"
+            name="email"
+            value="{{ email }}"
+            placeholder="{{ 'ejemplo@dominio.com'|t }}"
+            required
+            class="email-search-form__input"
+          />
+        </div>
+        <button type="submit" class="email-search-form__button">
+          {{ 'Buscar Envíos'|t }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  {# Error message #}
+  {% if error_message %}
+    <div class="my-submissions__error alert alert-error">
+      {{ error_message }}
+    </div>
+  {% endif %}
+
+  {# Submissions list #}
+  {% if email and not error_message %}
+    {% if supabase_enabled %}
+      {% if submissions|length > 0 %}
+        <div class="my-submissions__results">
+          <h2>
+            {{ 'Se encontraron @count envío(s) para @email'|t({
+              '@count': submissions|length,
+              '@email': email
+            }) }}
+          </h2>
+
+          <div class="submissions-list">
+            {% for submission in submissions %}
+              <article class="submission-item">
+                <header class="submission-item__header">
+                  <h3 class="submission-item__title">{{ submission.title }}</h3>
+                  <div class="submission-item__meta">
+                    <span class="submission-item__category badge badge--{{ submission.category }}">
+                      {{ submission.category_label }}
+                    </span>
+                    <span class="submission-item__priority badge badge--priority-{{ submission.priority }}">
+                      {{ 'Prioridad'|t }}: {{ submission.priority }}
+                    </span>
+                  </div>
+                </header>
+
+                <div class="submission-item__body">
+                  <p class="submission-item__description">{{ submission.description }}</p>
+                </div>
+
+                <footer class="submission-item__footer">
+                  {% if submission.id %}
+                    <span class="submission-item__id">ID: {{ submission.id }}</span>
+                  {% endif %}
+                </footer>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="my-submissions__empty alert alert-info">
+          <p>{{ 'No se encontraron envíos para este email.'|t }}</p>
+          <p>
+            <a href="{{ path('exercise_2.form') }}">
+              {{ '¿Desea crear un nuevo envío?'|t }}
+            </a>
+          </p>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="my-submissions__disabled alert alert-warning">
+        <p>{{ 'La integración con Supabase no está habilitada.'|t }}</p>
+      </div>
+    {% endif %}
+  {% endif %}
+
+  {# Back to form link #}
+  {% if email %}
+    <div class="my-submissions__actions">
+      <a href="{{ path('exercise_2.form') }}" class="btn btn-secondary">
+        {{ 'Volver al formulario'|t }}
+      </a>
+    </div>
+  {% endif %}
+</div>

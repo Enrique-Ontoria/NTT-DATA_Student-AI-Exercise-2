@@ -1,0 +1,7 @@
+services:
+  exercise_2.supabase_client:
+    class: Drupal\exercise_2\Service\SupabaseClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@logger.factory'

@@ -1,0 +1,13 @@
+form-enhancement:
+  version: 1.x
+  js:
+    js/exercise_2_form.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+my-submissions-styles:
+  version: 1.x
+  css:
+    theme:
+      css/my-submissions.css: {}

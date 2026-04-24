@@ -1,0 +1,15 @@
+exercise_2.form:
+  path: '/exercise-2/form'
+  defaults:
+    _form: 'Drupal\exercise_2\Form\Exercise2Form'
+    _title: 'Exercise 2 Form'
+  requirements:
+    _permission: 'access content'
+
+exercise_2.my_submissions:
+  path: '/exercise-2/my-submissions'
+  defaults:
+    _controller: 'Drupal\exercise_2\Controller\MySubmissionsController::content'
+    _title_callback: 'Drupal\exercise_2\Controller\MySubmissionsController::getTitle'
+  requirements:
+    _permission: 'access content'

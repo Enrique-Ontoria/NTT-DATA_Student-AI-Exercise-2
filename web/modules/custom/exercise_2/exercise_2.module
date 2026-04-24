@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for exercise_2 module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function exercise_2_theme($existing, $type, $theme, $path) {
+  return [
+    'my_submissions' => [
+      'variables' => [
+        'email' => NULL,
+        'submissions' => [],
+        'supabase_enabled' => FALSE,
+        'error_message' => NULL,
+      ],
+      'template' => 'my-submissions',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_help().
+ */
+function exercise_2_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.exercise_2':
+      $output = '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('Custom module for Exercise 2.') . '</p>';
+      return $output;
+
+    default:
+      return '';
+  }
+}

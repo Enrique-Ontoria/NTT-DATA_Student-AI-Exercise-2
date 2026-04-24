@@ -1,0 +1,366 @@
+/**
+ * @file
+ * Styles for My Submissions page and form link.
+ */
+
+/* Form link to My Submissions */
+.my-submissions-link-wrapper {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: var(--color-bgd-neutral-weak, #f5f5f5);
+  border-radius: 4px;
+  text-align: center;
+}
+
+#my-submissions-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary, #0074bd);
+  text-decoration: none;
+  border: 2px solid var(--color-primary, #0074bd);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+#my-submissions-link:hover {
+  color: #fff;
+  background-color: var(--color-primary, #0074bd);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 116, 189, 0.2);
+}
+
+#my-submissions-link:active {
+  transform: translateY(0);
+}
+
+/* Disabled state (when email is invalid) */
+#my-submissions-link[style*="opacity: 0.5"] {
+  cursor: not-allowed;
+}
+
+/* Main container */
+.my-submissions {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Header section */
+.my-submissions__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.my-submissions__intro {
+  font-size: 1.125rem;
+  color: var(--color-text-neutral-soft, #666);
+  margin: 0;
+}
+
+/* Search form section */
+.my-submissions__search {
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-bgd-neutral-weak, #f5f5f5);
+  border-radius: 8px;
+}
+
+.email-search-form__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.email-search-form__input-group {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.email-search-form__input-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-text, #333);
+}
+
+.email-search-form__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-border, #ddd);
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.email-search-form__input:focus {
+  outline: none;
+  border-color: var(--color-primary, #0074bd);
+  box-shadow: 0 0 0 3px rgba(0, 116, 189, 0.1);
+}
+
+.email-search-form__button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-primary, #0074bd);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.email-search-form__button:hover {
+  background-color: var(--color-primary-dark, #005a94);
+  transform: translateY(-1px);
+}
+
+.email-search-form__button:active {
+  transform: translateY(0);
+}
+
+/* Alert messages */
+.my-submissions__error,
+.my-submissions__empty,
+.my-submissions__disabled {
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  border-left: 4px solid;
+}
+
+.my-submissions__error {
+  background-color: #fef2f2;
+  border-left-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.my-submissions__empty {
+  background-color: #eff6ff;
+  border-left-color: #3b82f6;
+  color: #1e3a8a;
+}
+
+.my-submissions__disabled {
+  background-color: #fffbeb;
+  border-left-color: #f59e0b;
+  color: #78350f;
+}
+
+/* Results section */
+.my-submissions__results {
+  margin-bottom: 2rem;
+}
+
+.my-submissions__results h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text, #333);
+}
+
+/* Submissions list */
+.submissions-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.submission-item {
+  padding: 1.5rem;
+  background-color: #fff;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.submission-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.submission-item__header {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border, #eee);
+}
+
+.submission-item__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--color-text, #333);
+}
+
+.submission-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.badge--technical {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--business {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge--creative {
+  background-color: #fce7f3;
+  color: #9f1239;
+}
+
+.badge--educational {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--other {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.badge--priority-1 {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.badge--priority-2 {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--priority-3 {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--priority-4 {
+  background-color: #fed7aa;
+  color: #9a3412;
+}
+
+.badge--priority-5 {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+.submission-item__body {
+  margin-bottom: 1rem;
+}
+
+.submission-item__description {
+  color: var(--color-text-neutral-soft, #666);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.submission-item__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-neutral-soft, #666);
+}
+
+.submission-item__date {
+  font-style: italic;
+}
+
+.submission-item__id {
+  font-family: monospace;
+  background-color: #f3f4f6;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* Actions section */
+.my-submissions__actions {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  color: var(--color-text, #333);
+  background-color: var(--color-bgd-neutral-weak, #f5f5f5);
+  border: 2px solid var(--color-border, #ddd);
+}
+
+.btn-secondary:hover {
+  background-color: #e5e5e5;
+  border-color: #ccc;
+  transform: translateY(-1px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .my-submissions {
+    padding: 1rem 0.5rem;
+  }
+
+  .my-submissions__search {
+    padding: 0.75rem 1rem;
+  }
+
+  .email-search-form__wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .email-search-form__button {
+    width: 100%;
+  }
+
+  .submission-item {
+    padding: 1rem;
+  }
+
+  .submission-item__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-submissions__intro {
+    font-size: 1rem;
+  }
+
+  .submission-item__title {
+    font-size: 1.125rem;
+  }
+
+  .my-submissions__results h2 {
+    font-size: 1.25rem;
+  }
+}

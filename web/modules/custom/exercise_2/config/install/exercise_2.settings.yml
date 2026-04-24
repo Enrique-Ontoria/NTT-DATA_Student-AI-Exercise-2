@@ -1,0 +1,6 @@
+supabase:
+  enabled: true
+  url: ''
+  anon_key: ''
+  table_name: 'submissions'
+  timeout: 10
